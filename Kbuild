@@ -1221,9 +1221,16 @@ obj-m += sc8950.o
 sc8950-y := drivers/power/supply/sc8950.o
 CFLAGS_drivers/power/supply/sc8950.o := -I$(DM)/drivers/power/supply
 
+obj-m += rt9471.o
+rt9471-y := drivers/power/supply/rt9471.o
+
 PANEL_X6837_CFLAGS := -I$(DM)/drivers/gpu/drm/panel \
                       -I$(DM)/drivers/gpu/drm/mediatek/mediatek_v2 \
                       -I$(KS)/drivers/gpu/drm/mediatek
+
+obj-m += panel-ili7835.o
+panel-ili7835-y := drivers/gpu/drm/panel/panel-ili7835.o
+CFLAGS_drivers/gpu/drm/panel/panel-ili7835.o := $(PANEL_X6837_CFLAGS)
 
 obj-m += tran_drm_panel_i2c.o
 tran_drm_panel_i2c-y := drivers/gpu/drm/panel/tran_drm_panel_i2c.o
@@ -1244,6 +1251,9 @@ CFLAGS_drivers/gpu/drm/panel/panel-ft8725-fhdp-dsi-vdo-lce.o := $(PANEL_X6837_CF
 obj-m += ft8725_fhdp_dsi_vdo_txd_inx_120hz_x6837.o
 ft8725_fhdp_dsi_vdo_txd_inx_120hz_x6837-y := drivers/gpu/drm/panel/panel-ft8725-fhdp-dsi-vdo-txd.o
 CFLAGS_drivers/gpu/drm/panel/panel-ft8725-fhdp-dsi-vdo-txd.o := $(PANEL_X6837_CFLAGS)
+
+obj-m += ft3519.o
+ft3519-y := drivers/input/touchscreen/ft3519.o
 
 obj-m += drivers/input/touchscreen/tran_touch/
 obj-m += drivers/input/touchscreen/ilitek_common/

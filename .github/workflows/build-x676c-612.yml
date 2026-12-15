@@ -1,0 +1,46 @@
+name: Build X676C Android 16 Linux 6.12
+
+on:
+  push:
+    branches: [x676c-android16-6.12]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install build and verification tools
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y device-tree-compiler kmod libelf-dev libdw-dev python3-pyelftools
+      - name: Build and verify X676C
+        id: build
+        run: bash scripts/build-x676c-612.sh "$RUNNER_TEMP/x676c"
+      - name: Check third-party modules against the stock GKI exports
+        run: |
+          set -o pipefail
+          cd "$RUNNER_TEMP/x676c"
+          /usr/bin/python3 "$GITHUB_WORKSPACE/scripts/x676c-kmi.py" \
+            --kernel-exports gki/vmlinux.symvers --modules dist/third-party \
+            | tee dist/third-party/KMI.txt
+      - name: Update the artifact checksum list
+        id: checksums
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        run: |
+          cd "$RUNNER_TEMP/x676c/dist"
+          test -s KMI.txt
+          find . -type f ! -name SHA256SUMS.txt -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS.txt
+          sha256sum -c SHA256SUMS.txt >/dev/null
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() && steps.checksums.outcome == 'success' }}
+        with:
+          name: x676c-6.12-release
+          path: ${{ runner.temp }}/x676c/dist/
+          if-no-files-found: error

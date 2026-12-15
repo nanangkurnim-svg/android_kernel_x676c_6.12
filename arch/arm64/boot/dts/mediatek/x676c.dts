@@ -1,0 +1,576 @@
+// SPDX-License-Identifier: (GPL-2.0 OR MIT)
+/dts-v1/;
+#include "x676c-soc/mt6789.dtsi"
+/ {
+	aliases {
+		i2c0 = "/soc/i2c@11e00000";
+		i2c1 = "/soc/i2c@11e01000";
+		i2c2 = "/soc/i2c@11eb0000";
+		i2c3 = "/soc/i2c@11015000";
+		i2c4 = "/soc/i2c@11eb1000";
+		i2c5 = "/soc/i2c@11017000";
+		i2c6 = "/soc/i2c@1101a000";
+		i2c7 = "/soc/i2c@11f00000";
+		i2c8 = "/soc/i2c@11eb2000";
+		i2c9 = "/soc/i2c@11eb3000";
+		ovl0 = "/soc/disp_ovl0@14005000";
+		ovl3 = "/soc/disp_ovl0_2l@14006000";
+		rdma0 = "/soc/disp_rdma0@14007000";
+		wdma0 = "/soc/disp_wdma0@14014000";
+		dsi0 = "/soc/dsi@14013000";
+		color0 = "/soc/disp_color0@14009000";
+		ccorr0 = "/soc/disp_ccorr0@1400b000";
+		aal0 = "/soc/disp_aal0@1400c000";
+		gamma0 = "/soc/disp_gamma0@1400d000";
+		dither0 = "/soc/disp_dither0@1400f000";
+		postmask0 = "/soc/disp_postmask0@1400e000";
+		dsc0 = "/soc/disp_dsc_wrap0@14012000";
+	};
+
+	chosen: chosen {
+		bootargs = "8250.nr_uarts=4 swiotlb=noforce firmware_class.path=/vendor/firmware";
+		atag,videolfb-fb_base_l = "~`P";
+		atag,videolfb-fb_base_h = <0x00>;
+		atag,videolfb-islcmfound = <0x01>;
+		atag,videolfb-islcm_inited = <0x00>;
+		atag,videolfb-fps = <0x1770>;
+		atag,videolfb-vramSize = <0x1be0000>;
+		atag,videolfb-lcmname = "nt36672e_fhdp_dsi_vdo_60hz_jdi_dphy_drv";
+		kaslr-seed = <0x00 0x00>;
+	};
+
+	memory {
+		device_type = "memory";
+		reg = <0x00 0x40000000 0x00 0x40000000>;
+	};
+
+	reserved_memory: reserved-memory {
+		#address-cells = <0x02>;
+		#size-cells = <0x02>;
+		ranges;
+	};
+
+	memory_ssmr_features: memory-ssmr-features {
+		compatible = "mediatek,memory-ssmr-features";
+		svp-region-based-size = <0x00 0x00>;
+		svp-page-based-size = <0x00 0x00>;
+		tui-size = <0x00 0x00>;
+		wfd-region-based-size = <0x00 0x00>;
+		wfd-page-based-size = <0x00 0x00>;
+		prot-region-based-size = <0x00 0x00>;
+		prot-page-based-size = <0x00 0x00>;
+	};
+
+	ssmr {
+		compatible = "mediatek,trusted_mem";
+	};
+
+	tboard_thermistor1: thermal-ntc1 {
+		compatible = "generic-adc-thermal";
+		#thermal-sensor-cells = <0x00>;
+		io-channels = <&auxadc 0>;
+		io-channel-names = "sensor-channel";
+		temperature-lookup-table = <0xffff63c0 0x6e0 0xffff67a8 0x6dd 0xffff6b90 0x6da 0xffff6f78 0x6d7 0xffff7360 0x6d3 0xffff7748 0x6d0 0xffff7b30 0x6cc 0xffff7f18 0x6c8 0xffff8300 0x6c3 0xffff86e8 0x6bf 0xffff8ad0 0x6ba 0xffff8eb8 0x6b4 0xffff92a0 0x6af 0xffff9688 0x6a9 0xffff9a70 0x6a3 0xffff9e58 0x69d 0xffffa240 0x696 0xffffa628 0x68f 0xffffaa10 0x688 0xffffadf8 0x680 0xffffb1e0 0x678 0xffffb5c8 0x670 0xffffb9b0 0x667 0xffffbd98 0x65e 0xffffc180 0x654 0xffffc568 0x64a 0xffffc950 0x63f 0xffffcd38 0x634 0xffffd120 0x629 0xffffd508 0x61d 0xffffd8f0 0x611 0xffffdcd8 0x604 0xffffe0c0 0x5f7 0xffffe4a8 0x5ea 0xffffe890 0x5dc 0xffffec78 0x5cd 0xfffff060 0x5be 0xfffff448 0x5af 0xfffff830 0x59f 0xfffffc18 0x58f 0x00 0x57e 0x3e8 0x56d 0x7d0 0x55c 0xbb8 0x54a 0xfa0 0x537 0x1388 0x525 0x1770 0x512 0x1b58 0x4ff 0x1f40 0x4eb 0x2328 0x4d7 0x2710 0x4c3 0x2af8 0x4ae 0x2ee0 0x49a 0x32c8 0x485 0x36b0 0x470 0x3a98 0x45b 0x3e80 0x445 0x4268 0x430 0x4650 0x41a 0x4a38 0x405 0x4e20 0x3ef 0x5208 0x3da 0x55f0 0x3c4 0x59d8 0x3af 0x5dc0 0x399 0x61a8 0x384 0x6590 0x36f 0x6978 0x35a 0x6d60 0x345 0x7148 0x330 0x7530 0x31c 0x7918 0x307 0x7d00 0x2f3 0x80e8 0x2e0 0x84d0 0x2cc 0x88b8 0x2b9 0x8ca0 0x2a6 0x9088 0x293 0x9470 0x281 0x9858 0x26f 0x9c40 0x25d 0xa028 0x24c 0xa410 0x23b 0xa7f8 0x22b 0xabe0 0x21a 0xafc8 0x20b 0xb3b0 0x1fb 0xb798 0x1ec 0xbb80 0x1dd 0xbf68 0x1cf 0xc350 0x1c1 0xc738 0x1b3 0xcb20 0x1a6 0xcf08 0x199 0xd2f0 0x18c 0xd6d8 0x180 0xdac0 0x174 0xdea8 0x168 0xe290 0x15d 0xe678 0x152 0xea60 0x147 0xee48 0x13d 0xf230 0x133 0xf618 0x129 0xfa00 0x120 0xfde8 0x117 0x101d0 0x10e 0x105b8 0x105 0x109a0 0xfd 0x10d88 0xf5 0x11170 0xed 0x11558 0xe6 0x11940 0xde 0x11d28 0xd7 0x12110 0xd1 0x124f8 0xca 0x128e0 0xc4 0x12cc8 0xbd 0x130b0 0xb7 0x13498 0xb2 0x13880 0xac 0x13c68 0xa7 0x14050 0xa1 0x14438 0x9c 0x14820 0x97 0x14c08 0x93 0x14ff0 0x8e 0x153d8 0x8a 0x157c0 0x85 0x15ba8 0x81 0x15f90 0x7d 0x16378 0x79 0x16760 0x76 0x16b48 0x72 0x16f30 0x6f 0x17318 0x6b 0x17700 0x68 0x17ae8 0x65 0x17ed0 0x62 0x182b8 0x5f 0x186a0 0x5c 0x18a88 0x59 0x18e70 0x57 0x19258 0x54 0x19640 0x51 0x19a28 0x4f 0x19e10 0x4d 0x1a1f8 0x4a 0x1a5e0 0x48 0x1a9c8 0x46 0x1adb0 0x44 0x1b198 0x42 0x1b580 0x40 0x1b968 0x3e 0x1bd50 0x3d 0x1c138 0x3b 0x1c520 0x39 0x1c908 0x38 0x1ccf0 0x36 0x1d0d8 0x34 0x1d4c0 0x33 0x1d8a8 0x32 0x1dc90 0x30 0x1e078 0x2f 0x1e460 0x2e 0x1e848 0x2c>;
+	};
+
+	tboard_thermistor2: thermal-ntc2 {
+		compatible = "generic-adc-thermal";
+		#thermal-sensor-cells = <0x00>;
+		io-channels = <&auxadc 1>;
+		io-channel-names = "sensor-channel";
+		temperature-lookup-table = <0xffff63c0 0x6e0 0xffff67a8 0x6dd 0xffff6b90 0x6da 0xffff6f78 0x6d7 0xffff7360 0x6d3 0xffff7748 0x6d0 0xffff7b30 0x6cc 0xffff7f18 0x6c8 0xffff8300 0x6c3 0xffff86e8 0x6bf 0xffff8ad0 0x6ba 0xffff8eb8 0x6b4 0xffff92a0 0x6af 0xffff9688 0x6a9 0xffff9a70 0x6a3 0xffff9e58 0x69d 0xffffa240 0x696 0xffffa628 0x68f 0xffffaa10 0x688 0xffffadf8 0x680 0xffffb1e0 0x678 0xffffb5c8 0x670 0xffffb9b0 0x667 0xffffbd98 0x65e 0xffffc180 0x654 0xffffc568 0x64a 0xffffc950 0x63f 0xffffcd38 0x634 0xffffd120 0x629 0xffffd508 0x61d 0xffffd8f0 0x611 0xffffdcd8 0x604 0xffffe0c0 0x5f7 0xffffe4a8 0x5ea 0xffffe890 0x5dc 0xffffec78 0x5cd 0xfffff060 0x5be 0xfffff448 0x5af 0xfffff830 0x59f 0xfffffc18 0x58f 0x00 0x57e 0x3e8 0x56d 0x7d0 0x55c 0xbb8 0x54a 0xfa0 0x537 0x1388 0x525 0x1770 0x512 0x1b58 0x4ff 0x1f40 0x4eb 0x2328 0x4d7 0x2710 0x4c3 0x2af8 0x4ae 0x2ee0 0x49a 0x32c8 0x485 0x36b0 0x470 0x3a98 0x45b 0x3e80 0x445 0x4268 0x430 0x4650 0x41a 0x4a38 0x405 0x4e20 0x3ef 0x5208 0x3da 0x55f0 0x3c4 0x59d8 0x3af 0x5dc0 0x399 0x61a8 0x384 0x6590 0x36f 0x6978 0x35a 0x6d60 0x345 0x7148 0x330 0x7530 0x31c 0x7918 0x307 0x7d00 0x2f3 0x80e8 0x2e0 0x84d0 0x2cc 0x88b8 0x2b9 0x8ca0 0x2a6 0x9088 0x293 0x9470 0x281 0x9858 0x26f 0x9c40 0x25d 0xa028 0x24c 0xa410 0x23b 0xa7f8 0x22b 0xabe0 0x21a 0xafc8 0x20b 0xb3b0 0x1fb 0xb798 0x1ec 0xbb80 0x1dd 0xbf68 0x1cf 0xc350 0x1c1 0xc738 0x1b3 0xcb20 0x1a6 0xcf08 0x199 0xd2f0 0x18c 0xd6d8 0x180 0xdac0 0x174 0xdea8 0x168 0xe290 0x15d 0xe678 0x152 0xea60 0x147 0xee48 0x13d 0xf230 0x133 0xf618 0x129 0xfa00 0x120 0xfde8 0x117 0x101d0 0x10e 0x105b8 0x105 0x109a0 0xfd 0x10d88 0xf5 0x11170 0xed 0x11558 0xe6 0x11940 0xde 0x11d28 0xd7 0x12110 0xd1 0x124f8 0xca 0x128e0 0xc4 0x12cc8 0xbd 0x130b0 0xb7 0x13498 0xb2 0x13880 0xac 0x13c68 0xa7 0x14050 0xa1 0x14438 0x9c 0x14820 0x97 0x14c08 0x93 0x14ff0 0x8e 0x153d8 0x8a 0x157c0 0x85 0x15ba8 0x81 0x15f90 0x7d 0x16378 0x79 0x16760 0x76 0x16b48 0x72 0x16f30 0x6f 0x17318 0x6b 0x17700 0x68 0x17ae8 0x65 0x17ed0 0x62 0x182b8 0x5f 0x186a0 0x5c 0x18a88 0x59 0x18e70 0x57 0x19258 0x54 0x19640 0x51 0x19a28 0x4f 0x19e10 0x4d 0x1a1f8 0x4a 0x1a5e0 0x48 0x1a9c8 0x46 0x1adb0 0x44 0x1b198 0x42 0x1b580 0x40 0x1b968 0x3e 0x1bd50 0x3d 0x1c138 0x3b 0x1c520 0x39 0x1c908 0x38 0x1ccf0 0x36 0x1d0d8 0x34 0x1d4c0 0x33 0x1d8a8 0x32 0x1dc90 0x30 0x1e078 0x2f 0x1e460 0x2e 0x1e848 0x2c>;
+	};
+
+	mt6366_temp: mt6366_temp {
+		compatible = "mediatek,mt6366-pmic-temp";
+		io-channels = <&pmic_auxadc 5 &pmic_auxadc 6 &pmic_auxadc 7 &pmic_auxadc 8>;
+		io-channel-names = "pmic6366_ts1", "pmic6366_ts2", "pmic6366_ts3", "pmic6366_ts4";
+		#thermal-sensor-cells = <0x01>;
+		nvmem-cells = <&mt6366_thermal_efuse>;
+		nvmem-cell-names = "mt6366_e_data";
+	};
+
+	md_cooler: md-cooler {
+		compatible = "mediatek,mt6295-md-cooler";
+
+		pa1: pa1 {
+
+			mutt_pa1: mutt-pa1 {
+				#cooling-cells = <0x02>;
+			};
+		};
+	};
+
+	charger_cooler: charger-cooler {
+		compatible = "mediatek,mt6375-charger-cooler";
+		#cooling-cells = <0x02>;
+	};
+
+	backlight_cooler: backlight-cooler {
+		compatible = "mediatek,backlight-cooler";
+		backlight-names = "lcd-backlight";
+		#cooling-cells = <0x02>;
+	};
+
+	thermal_zones: thermal-zones {
+
+		soc_max {
+			polling-delay = <1000>;
+			polling-delay-passive = <0x00>;
+			thermal-sensors = <&lvts 0x00>;
+
+			trips {
+
+				soc_max_hal: trip-point@0 {
+					temperature = <0x17318>;
+					hysteresis = <0x7d0>;
+					type = "hot";
+				};
+
+				soc_max_crit: trip-point@1 {
+					temperature = <0x1bb5c>;
+					hysteresis = <0x7d0>;
+					type = "critical";
+				};
+			};
+		};
+
+		cpu_little1 {
+			polling-delay = <0>;
+			polling-delay-passive = <250>;
+			thermal-sensors = <&lvts 1>;
+
+			trips {
+
+				cpu_little1_passive: trip-point@0 {
+					temperature = <85000>;
+					hysteresis = <5000>;
+					type = "passive";
+				};
+
+				cpu_little1_hot: trip-point@1 {
+					temperature = <105000>;
+					hysteresis = <2000>;
+					type = "hot";
+				};
+			};
+
+			cooling-maps {
+
+				map0 {
+					trip = <&cpu_little1_passive>;
+					cooling-device = <&cpu0 0xffffffff 0xffffffff>;
+					contribution = <1024>;
+				};
+			};
+		};
+
+		cpu_little2 {
+			polling-delay = <0>;
+			polling-delay-passive = <250>;
+			thermal-sensors = <&lvts 2>;
+
+			trips {
+
+				cpu_little2_passive: trip-point@0 {
+					temperature = <85000>;
+					hysteresis = <5000>;
+					type = "passive";
+				};
+
+				cpu_little2_hot: trip-point@1 {
+					temperature = <105000>;
+					hysteresis = <2000>;
+					type = "hot";
+				};
+			};
+
+			cooling-maps {
+
+				map0 {
+					trip = <&cpu_little2_passive>;
+					cooling-device = <&cpu0 0xffffffff 0xffffffff>;
+					contribution = <1024>;
+				};
+			};
+		};
+
+		cpu_little3 {
+			polling-delay = <0>;
+			polling-delay-passive = <250>;
+			thermal-sensors = <&lvts 3>;
+
+			trips {
+
+				cpu_little3_passive: trip-point@0 {
+					temperature = <85000>;
+					hysteresis = <5000>;
+					type = "passive";
+				};
+
+				cpu_little3_hot: trip-point@1 {
+					temperature = <105000>;
+					hysteresis = <2000>;
+					type = "hot";
+				};
+			};
+
+			cooling-maps {
+
+				map0 {
+					trip = <&cpu_little3_passive>;
+					cooling-device = <&cpu0 0xffffffff 0xffffffff>;
+					contribution = <1024>;
+				};
+			};
+		};
+
+		cpu_little4 {
+			polling-delay = <0>;
+			polling-delay-passive = <250>;
+			thermal-sensors = <&lvts 4>;
+
+			trips {
+
+				cpu_little4_passive: trip-point@0 {
+					temperature = <85000>;
+					hysteresis = <5000>;
+					type = "passive";
+				};
+
+				cpu_little4_hot: trip-point@1 {
+					temperature = <105000>;
+					hysteresis = <2000>;
+					type = "hot";
+				};
+			};
+
+			cooling-maps {
+
+				map0 {
+					trip = <&cpu_little4_passive>;
+					cooling-device = <&cpu0 0xffffffff 0xffffffff>;
+					contribution = <1024>;
+				};
+			};
+		};
+
+		cpu_big1 {
+			polling-delay = <0>;
+			polling-delay-passive = <250>;
+			thermal-sensors = <&lvts 5>;
+
+			trips {
+
+				cpu_big1_passive: trip-point@0 {
+					temperature = <80000>;
+					hysteresis = <5000>;
+					type = "passive";
+				};
+
+				cpu_big1_hot: trip-point@1 {
+					temperature = <105000>;
+					hysteresis = <2000>;
+					type = "hot";
+				};
+			};
+
+			cooling-maps {
+
+				map0 {
+					trip = <&cpu_big1_passive>;
+					cooling-device = <&cpu6 0xffffffff 0xffffffff>;
+					contribution = <1024>;
+				};
+			};
+		};
+
+		cpu_big2 {
+			polling-delay = <0>;
+			polling-delay-passive = <250>;
+			thermal-sensors = <&lvts 6>;
+
+			trips {
+
+				cpu_big2_passive: trip-point@0 {
+					temperature = <80000>;
+					hysteresis = <5000>;
+					type = "passive";
+				};
+
+				cpu_big2_hot: trip-point@1 {
+					temperature = <105000>;
+					hysteresis = <2000>;
+					type = "hot";
+				};
+			};
+
+			cooling-maps {
+
+				map0 {
+					trip = <&cpu_big2_passive>;
+					cooling-device = <&cpu6 0xffffffff 0xffffffff>;
+					contribution = <1024>;
+				};
+			};
+		};
+
+		cpu_big3 {
+			polling-delay = <0>;
+			polling-delay-passive = <250>;
+			thermal-sensors = <&lvts 7>;
+
+			trips {
+
+				cpu_big3_passive: trip-point@0 {
+					temperature = <80000>;
+					hysteresis = <5000>;
+					type = "passive";
+				};
+
+				cpu_big3_hot: trip-point@1 {
+					temperature = <105000>;
+					hysteresis = <2000>;
+					type = "hot";
+				};
+			};
+
+			cooling-maps {
+
+				map0 {
+					trip = <&cpu_big3_passive>;
+					cooling-device = <&cpu6 0xffffffff 0xffffffff>;
+					contribution = <1024>;
+				};
+			};
+		};
+
+		cpu_big4 {
+			polling-delay = <0>;
+			polling-delay-passive = <250>;
+			thermal-sensors = <&lvts 8>;
+
+			trips {
+
+				cpu_big4_passive: trip-point@0 {
+					temperature = <80000>;
+					hysteresis = <5000>;
+					type = "passive";
+				};
+
+				cpu_big4_hot: trip-point@1 {
+					temperature = <105000>;
+					hysteresis = <2000>;
+					type = "hot";
+				};
+			};
+
+			cooling-maps {
+
+				map0 {
+					trip = <&cpu_big4_passive>;
+					cooling-device = <&cpu6 0xffffffff 0xffffffff>;
+					contribution = <1024>;
+				};
+			};
+		};
+
+		gpu2 {
+			polling-delay = <0>;
+			polling-delay-passive = <250>;
+			thermal-sensors = <&lvts 9>;
+
+			trips {
+
+				gpu_throttle: trip-point@0 {
+					temperature = <85000>;
+					hysteresis = <5000>;
+					type = "passive";
+				};
+			};
+
+			cooling-maps {
+
+				map0 {
+					trip = <&gpu_throttle>;
+					cooling-device = <&gpufreq 0xffffffff 0xffffffff>;
+					contribution = <0x400>;
+				};
+			};
+		};
+
+		gpu1 {
+			polling-delay = <0>;
+			polling-delay-passive = <250>;
+			thermal-sensors = <&lvts 0xa>;
+
+			trips {
+
+				gpu1_passive: trip-point@0 {
+					temperature = <85000>;
+					hysteresis = <5000>;
+					type = "passive";
+				};
+			};
+
+			cooling-maps {
+
+				map0 {
+					trip = <&gpu1_passive>;
+					cooling-device = <&gpufreq 0xffffffff 0xffffffff>;
+					contribution = <1024>;
+				};
+			};
+		};
+
+		soc1 {
+			polling-delay = <0x00>;
+			polling-delay-passive = <0x00>;
+			thermal-sensors = <&lvts 0xb>;
+		};
+
+		soc2 {
+			polling-delay = <0x00>;
+			polling-delay-passive = <0x00>;
+			thermal-sensors = <&lvts 0xc>;
+		};
+
+		md {
+			polling-delay = <0x00>;
+			polling-delay-passive = <0x00>;
+			thermal-sensors = <&lvts 0xd>;
+		};
+
+		ap_ntc: ap_ntc {
+			polling-delay = <1000>;
+			polling-delay-passive = <1000>;
+			sustainable-power = <1200>;
+			thermal-sensors = <&tboard_thermistor1>;
+
+			trips {
+
+				hot {
+					temperature = <46000>;
+					hysteresis = <1000>;
+					type = "hot";
+				};
+
+				ap_ntc_switch_on: trip-point@1 {
+					temperature = <48000>;
+					hysteresis = <1000>;
+					type = "passive";
+				};
+
+				ap_ntc_passive: trip-point@2 {
+					temperature = <53000>;
+					hysteresis = <1000>;
+					type = "passive";
+				};
+			};
+
+			cooling-maps {
+
+				map0 {
+					trip = <&ap_ntc_passive>;
+					cooling-device = <&cpu0 0xffffffff 0xffffffff>,
+							 <&cpu6 0xffffffff 0xffffffff>,
+							 <&gpufreq 0xffffffff 0xffffffff>;
+					contribution = <1024>;
+				};
+			};
+		};
+
+		ltepa_ntc: ltepa_ntc {
+			polling-delay = <0x00>;
+			polling-delay-passive = <0x00>;
+			thermal-sensors = <&tboard_thermistor2>;
+		};
+
+		pmic6366_pmu {
+			polling-delay = <0x00>;
+			polling-delay-passive = <0x00>;
+			thermal-sensors = <&mt6366_temp 0x00>;
+		};
+
+		pmic6366_bk1 {
+			polling-delay = <0x00>;
+			polling-delay-passive = <0x00>;
+			thermal-sensors = <&mt6366_temp 1>;
+		};
+
+		pmic6366_bk2 {
+			polling-delay = <0x00>;
+			polling-delay-passive = <0x00>;
+			thermal-sensors = <&mt6366_temp 2>;
+		};
+
+		pmic6366_bk3 {
+			polling-delay = <0x00>;
+			polling-delay-passive = <0x00>;
+			thermal-sensors = <&mt6366_temp 3>;
+		};
+
+		consys {
+			polling-delay = <0x00>;
+			polling-delay-passive = <0x00>;
+			thermal-sensors = <&consys>;
+		};
+	};
+};
+
+/ {
+	model = "Infinix Note 12 2023 (X676C)";
+	compatible = "infinix,x676c", "mediatek,MT6789";
+
+	flashlights_ocp81375 {
+		compatible = "mediatek,flashlights_ocp81375";
+		status = "disabled";
+	};
+};
+
+&chosen {
+	/delete-property/ atag,videolfb-fb_base_l;
+	/delete-property/ atag,videolfb-fb_base_h;
+	/delete-property/ atag,videolfb-islcmfound;
+	/delete-property/ atag,videolfb-islcm_inited;
+	/delete-property/ atag,videolfb-vramSize;
+	/delete-property/ kaslr-seed;
+	atag,videolfb-lcmname = "ili7835_fhdp_dsi_cmd_edo_edo_x676b";
+};
+
+&i2c5 {
+	#address-cells = <1>;
+	#size-cells = <0>;
+	status = "okay";
+
+	rt9471: charger@53 {
+		compatible = "richtek,rt9471";
+		reg = <0x53>;
+		interrupts-extended = <&pio 4 IRQ_TYPE_EDGE_FALLING>;
+		status = "okay";
+	};
+
+	hl7138_master@55 {
+		compatible = "richtek,hl7138";
+		reg = <0x55>;
+		hl7138,intr-gpios = <&pio 8 0>;
+		status = "disabled";
+	};
+};
+
+&mtk_gauge {
+	charger = <&rt9471>;
+};
+
+&mtk_chrdet {
+	bc12 = <&rt9471>;
+};
+
+&extcon_usb {
+	charger = <&rt9471>;
+};
+
+/* No verified Type-C controller for the donor's second endpoint. */
+&usb_typec_glue {
+	/delete-property/ remote-endpoint;
+};

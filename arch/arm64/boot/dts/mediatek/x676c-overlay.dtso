@@ -1,0 +1,215 @@
+// SPDX-License-Identifier: GPL-2.0
+/dts-v1/;
+/plugin/;
+
+/* Stock X676C ramdisk, ILI7835 EDO command mode. */
+&dsi0 {
+	#address-cells = <1>;
+	#size-cells = <0>;
+	status = "okay";
+
+	panel@0 {
+		compatible = "ili7835,fhdp,dsi,cmd,edo,edo,x676b";
+		reg = <0>;
+		reset-gpios = <&pio 85 0>;
+		bias-gpios = <&pio 64 0>;
+		status = "okay";
+
+		dsi-lanes = <4>;
+		width-mm = <69>;
+		height-mm = <154>;
+		infinix,on-sequence = [
+			01 05 01 00
+			02 0a 01 01
+			01 0a 01 01
+			01 04 01 00
+			01 0f 01 01
+			03 00 04 ff 78 35 06
+			00 00 02 45 4c
+			03 00 02 c7 00
+			03 00 04 ff 78 35 02
+			00 00 02 46 19
+			00 00 02 47 1f
+			00 00 02 48 2b
+			00 00 02 51 20
+			03 00 02 b4 00
+			00 00 02 02 f8
+			00 00 02 05 85
+			03 00 04 ff 78 35 09
+			00 00 02 91 51
+			03 00 04 ff 78 35 05
+			00 00 02 4d 50
+			03 00 04 ff 78 35 02
+			00 00 02 0a 22
+			03 00 04 ff 78 35 01
+			00 00 02 0b 20
+			00 00 02 42 41
+			00 00 02 4b 41
+			00 00 02 54 43
+			00 00 02 5d 43
+			03 00 02 cb 20
+			03 00 02 d0 20
+			03 00 04 ff 78 35 00
+			00 00 02 53 2c
+			00 00 02 35 00
+			00 00 03 51 00 00
+			00 78 01 11
+			03 00 04 ff 78 35 00
+			00 14 01 29
+		];
+		infinix,off-sequence = [
+			03 00 04 ff 78 35 00
+			00 0a 01 28
+			00 78 01 10
+			03 00 04 ff 78 35 06
+			03 32 02 c5 55
+			02 00 01 00
+		];
+
+		panel-timing {
+			clock-frequency = <167670000>;
+			hactive = <1080>;
+			hfront-porch = <40>;
+			hsync-len = <10>;
+			hback-porch = <20>;
+			vactive = <2400>;
+			vfront-porch = <20>;
+			vsync-len = <2>;
+			vback-porch = <8>;
+		};
+
+		port {
+			panel_in: endpoint {
+				remote-endpoint = <&dsi_out>;
+			};
+		};
+	};
+
+	ports {
+		port {
+			dsi_out: endpoint {
+				remote-endpoint = <&panel_in>;
+			};
+		};
+	};
+};
+
+&pio {
+	ft_irq_pins: ft-irq-pins {
+		pins-irq {
+			pinmux = <0x900>;
+			input-enable;
+		};
+	};
+
+	mtkfb_pins_lcm_dsi_te: lcm_dsi_te {
+		pins_cmd_dat {
+			pinmux = <0x5301>;
+		};
+	};
+};
+
+&mtkfb {
+	pinctrl-names = "mode_te_te";
+	pinctrl-0 = <&mtkfb_pins_lcm_dsi_te>;
+	status = "okay";
+};
+
+&dispsys_config {
+	pinctrl-names = "mode_te_te";
+	pinctrl-0 = <&mtkfb_pins_lcm_dsi_te>;
+	helper-name = "MTK_DRM_OPT_STAGE", "MTK_DRM_OPT_USE_CMDQ", "MTK_DRM_OPT_USE_M4U", "MTK_DRM_OPT_MMQOS_SUPPORT", "MTK_DRM_OPT_MMDVFS_SUPPORT", "MTK_DRM_OPT_SODI_SUPPORT", "MTK_DRM_OPT_IDLE_MGR", "MTK_DRM_OPT_IDLEMGR_SWTCH_DECOUPLE", "MTK_DRM_OPT_IDLEMGR_BY_REPAINT", "MTK_DRM_OPT_IDLEMGR_ENTER_ULPS", "MTK_DRM_OPT_IDLEMGR_KEEP_LP11", "MTK_DRM_OPT_DYNAMIC_RDMA_GOLDEN_SETTING", "MTK_DRM_OPT_IDLEMGR_DISABLE_ROUTINE_IRQ", "MTK_DRM_OPT_MET_LOG", "MTK_DRM_OPT_USE_PQ", "MTK_DRM_OPT_ESD_CHECK_RECOVERY", "MTK_DRM_OPT_ESD_CHECK_SWITCH", "MTK_DRM_OPT_PRESENT_FENCE", "MTK_DRM_OPT_RDMA_UNDERFLOW_AEE", "MTK_DRM_OPT_DSI_UNDERRUN_AEE", "MTK_DRM_OPT_HRT", "MTK_DRM_OPT_HRT_MODE", "MTK_DRM_OPT_DELAYED_TRIGGER", "MTK_DRM_OPT_OVL_EXT_LAYER", "MTK_DRM_OPT_AOD", "MTK_DRM_OPT_RPO", "MTK_DRM_OPT_DUAL_PIPE", "MTK_DRM_OPT_DC_BY_HRT", "MTK_DRM_OPT_OVL_WCG", "MTK_DRM_OPT_OVL_SBCH", "MTK_DRM_OPT_COMMIT_NO_WAIT_VBLANK", "MTK_DRM_OPT_MET", "MTK_DRM_OPT_REG_PARSER_RAW_DUMP", "MTK_DRM_OPT_VP_PQ", "MTK_DRM_OPT_GAME_PQ", "MTK_DRM_OPT_MMPATH", "MTK_DRM_OPT_HBM", "MTK_DRM_OPT_VDS_PATH_SWITCH", "MTK_DRM_OPT_LAYER_REC", "MTK_DRM_OPT_CLEAR_LAYER", "MTK_DRM_OPT_LFR", "MTK_DRM_OPT_SF_PF", "MTK_DRM_OPT_DYN_MIPI_CHANGE", "MTK_DRM_OPT_PRIM_DUAL_PIPE", "MTK_DRM_OPT_MSYNC2_0", "MTK_DRM_OPT_VIRTUAL_DISP", "MTK_DRM_OPT_MML_PRIMARY";
+	helper-value = <0x00 0x01 0x01 0x01 0x01 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x01 0x00 0x00 0x01 0x00 0x01 0x01 0x01 0x00 0x01 0x00 0x01 0x00 0x00 0x00 0x00 0x01 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x01 0x01 0x00 0x01 0x00 0x00 0x00 0x00>;
+	status = "okay";
+};
+
+&dsi_te {
+	interrupt-parent = <&pio>;
+	interrupts = <0x53 0x01>;
+	status = "okay";
+};
+
+&i2c0 {
+	#address-cells = <1>;
+	#size-cells = <0>;
+	status = "okay";
+
+	cap_touch@38 {
+		compatible = "focaltech,ft3519";
+		reg = <0x38>;
+		vtouch-supply = <&mt6358_vio28_reg>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&ft_irq_pins>;
+		interrupt-parent = <&pio>;
+		interrupts = <9 2>;
+		reset-gpios = <&pio 152 1>;
+		power-gpios = <&pio 62 0>;
+		status = "okay";
+	};
+};
+
+&i2c3 {
+	#address-cells = <1>;
+	#size-cells = <0>;
+
+	nfc@28 {
+		compatible = "nxp,pn544";
+		reg = <0x28>;
+		nxp,pn544-irq = <&pio 1 0>;
+		nxp,pn544-ven = <&pio 103 0>;
+		nxp,pn544-fw-dwnld = <&pio 10 0>;
+		status = "disabled";
+	};
+};
+
+&i2c6 {
+	#address-cells = <1>;
+	#size-cells = <0>;
+
+	speaker-amp@5c {
+		compatible = "richtek,rt5512";
+		reg = <0x5c>;
+		#sound-dai-cells = <0>;
+		sound-name-prefix = "Left";
+		status = "disabled";
+	};
+
+	haptic@5a {
+		compatible = "awinic,haptic_nv";
+		reg = <0x5a>;
+		aw862xx_i2c_addr = <0x58>;
+		reset-gpio = <&pio 96 0>;
+		irq-gpio = <&pio 14 0>;
+		status = "disabled";
+	};
+};
+
+&spi0 {
+	#address-cells = <1>;
+	#size-cells = <0>;
+
+	fingerprint@0 {
+		compatible = "tran_fp";
+		reg = <0>;
+		silead;
+		irq-gpio-std = <&pio 13 0>;
+		reset-gpio-std = <&pio 6 0>;
+		vmch-supply = <&mt6358_vio28_reg>;
+		status = "disabled";
+	};
+};
+
+&i2c9 {
+	#address-cells = <1>;
+	#size-cells = <0>;
+
+	strobe@63 {
+		compatible = "mediatek,strobe_main";
+		reg = <0x63>;
+		status = "disabled";
+	};
+};
+
+&mt6358codec {
+	mediatek,mic-type = <1>; /* ACC */
+};
