@@ -35,8 +35,12 @@ download "$base/kernel-headers.tar.gz" "$gki/kernel-headers.tar.gz" f44fc5dfc29a
 download "$base/kernel_aarch64_filegroup_decl.tar.gz" "$gki/ddk.tar.gz" 72aad0d61798560ab277d850ed8bf1e2aa23652b80adfbfd0725b149a6cdb5e3
 download "$base/vmlinux.symvers" "$gki/vmlinux.symvers" 68e4189b08a690fb16949a6eaac845a334a1835c6ca2a7b0628e8403b0885623
 download "$base/system_dlkm_staging_archive.tar.gz" "$gki/system_dlkm.tar.gz" 11878c67925177c6f4cb05bd2f72cb4b6ed87753bcd9fef245f354b8d55000b5
-download "https://android.googlesource.com/kernel/common/+archive/$ack_revision.tar.gz" "$gki/ack.tar.gz"
-download "https://android.googlesource.com/platform/prebuilts/clang/host/linux-x86/+archive/$clang_revision/clang-r536225.tar.gz" "$gki/clang.tar.gz" 15fdb4ef8f2733a79be8347c4290a03b83e5358952e6bef7e752f573d60da591
+download "https://android.googlesource.com/kernel/common/+archive/$ack_revision.tar.gz" "$gki/ack.tar.gz" &
+ack_download=$!
+download "https://android.googlesource.com/platform/prebuilts/clang/host/linux-x86/+archive/$clang_revision/clang-r536225.tar.gz" "$gki/clang.tar.gz" &
+clang_download=$!
+wait "$ack_download"
+wait "$clang_download"
 download "https://android.googlesource.com/platform/system/libufdt/+/1601937b4c0e9246c28026f981443a7915899ead/utils/src/mkdtboimg.py?format=TEXT" "$gki/mkdtboimg.b64"
 download "https://github.com/KernelSU-Next/KernelSU-Next/releases/download/v3.4.2/aarch64_android16-6.12_kernelsu.ko" "$dist/third-party/kernelsu.ko" 67c5d9e9026c52ff4c9b2e681aa81d1884160282ecef71bfa72f53e7a8c211e7
 download "https://github.com/inforcqb/susfs4ksu-for-lkm/releases/download/v2.4.0-r8/susfs_guard_lkm-android16-6.12.ko" "$dist/third-party/susfs_guard_lkm.ko" fcd60bb71e5dd8fa4e0cf78897f48104c8e2c677c5f3ed0f3a35e32506a8e867
@@ -53,6 +57,13 @@ if [[ ! -e "$workspace/clang/.extracted" ]]; then
     tar -xzf "$gki/clang.tar.gz" -C "$workspace/clang"
     touch "$workspace/clang/.extracted"
 fi
+(
+    cd "$workspace/clang/bin"
+    sha256sum -c <<'EOF'
+93d88cfd3d346b0ba009ff4119f9c3b4e642bddedbd08e547bfbe7e27fffa1ed  clang.real
+530fcc1ada9016b14788c953d3fa7cc915b6946346071c1e842be8f9c6355cc9  ld.lld
+EOF
+)
 export PATH="$workspace/clang/bin:$PATH"
 clang --version
 ld.lld --version
