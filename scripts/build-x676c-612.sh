@@ -112,6 +112,11 @@ if ! git -C "$vendor" cat-file -e "$vendor_revision^{commit}"; then
 fi
 git -C "$vendor" checkout --detach "$vendor_revision"
 
+vendor_patch="$devices/scripts/x676c-vendor-6.12.patch"
+if ! git -C "$vendor" apply --reverse --check "$vendor_patch" 2>/dev/null; then
+    git -C "$vendor" apply "$vendor_patch"
+fi
+
 kernel_make=(make -C "$ack" O="$out" ARCH=arm64 LLVM=1 -j"$jobs")
 "${kernel_make[@]}" M="$devices" modules
 
