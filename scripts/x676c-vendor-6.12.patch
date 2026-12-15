@@ -1,0 +1,9 @@
+diff --git a/connectivity/wlan/adaptor/wmt_cdev_wifi.c b/connectivity/wlan/adaptor/wmt_cdev_wifi.c
+index d455a8b..86c375b 100644
+--- a/connectivity/wlan/adaptor/wmt_cdev_wifi.c
++++ b/connectivity/wlan/adaptor/wmt_cdev_wifi.c
+@@ -822,3 +822,3 @@ static int WIFI_init(void)
+ #if CREATE_NODE_DYNAMIC	/* mknod replace */
+-	wmtwifi_class = class_create(THIS_MODULE, "wmtWifi");
++	wmtwifi_class = class_create("wmtWifi");
+ 	if (IS_ERR(wmtwifi_class))
