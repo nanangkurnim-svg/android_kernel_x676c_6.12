@@ -34,7 +34,7 @@ download "$base/kernel_aarch64_filegroup_decl.tar.gz" "$gki/ddk.tar.gz" 72aad0d6
 download "$base/vmlinux.symvers" "$gki/vmlinux.symvers" 68e4189b08a690fb16949a6eaac845a334a1835c6ca2a7b0628e8403b0885623
 download "$base/system_dlkm_staging_archive.tar.gz" "$gki/system_dlkm.tar.gz" 11878c67925177c6f4cb05bd2f72cb4b6ed87753bcd9fef245f354b8d55000b5
 download "https://android.googlesource.com/kernel/common/+archive/$ack_revision.tar.gz" "$gki/ack.tar.gz"
-download "https://android.googlesource.com/platform/prebuilts/clang/host/linux-x86/+archive/$clang_revision/clang-r536225.tar.gz" "$gki/clang.tar.gz"
+download "https://android.googlesource.com/platform/prebuilts/clang/host/linux-x86/+archive/$clang_revision/clang-r536225.tar.gz" "$gki/clang.tar.gz" 15fdb4ef8f2733a79be8347c4290a03b83e5358952e6bef7e752f573d60da591
 download "https://android.googlesource.com/platform/system/libufdt/+/1601937b4c0e9246c28026f981443a7915899ead/utils/src/mkdtboimg.py?format=TEXT" "$gki/mkdtboimg.b64"
 download "https://github.com/KernelSU-Next/KernelSU-Next/releases/download/v3.4.2/aarch64_android16-6.12_kernelsu.ko" "$dist/third-party/kernelsu.ko" 67c5d9e9026c52ff4c9b2e681aa81d1884160282ecef71bfa72f53e7a8c211e7
 download "https://github.com/inforcqb/susfs4ksu-for-lkm/releases/download/v2.4.0-r8/susfs_guard_lkm-android16-6.12.ko" "$dist/third-party/susfs_guard_lkm.ko" fcd60bb71e5dd8fa4e0cf78897f48104c8e2c677c5f3ed0f3a35e32506a8e867

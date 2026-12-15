@@ -42,6 +42,9 @@
 #if IS_ENABLED(CONFIG_MTK_IOMMU_MISC_SECURE)
 #include <../misc/mediatek/iommu/iommu_secure.h>
 #endif
+#ifndef IOMMU_BRING_UP
+#define IOMMU_BRING_UP 0
+#endif
 #if IS_ENABLED(CONFIG_DEVICE_MODULES_MTK_SMI) && !IOMMU_BRING_UP
 #include <../misc/mediatek/smi/mtk-smi-dbg.h>
 #endif
