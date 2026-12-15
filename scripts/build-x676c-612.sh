@@ -73,9 +73,11 @@ ddk=bazel-out/k8-fastbuild/bin/common
 tar -xzf "$gki/ddk.tar.gz" -C "$gki" \
     "$ddk/kernel_aarch64/Module.symvers" \
     "$ddk/kernel_aarch64_config/out_dir/.config" \
+    "$ddk/kernel_aarch64_config/out_dir/protected_module_names_list" \
     "$ddk/kernel_aarch64_modules_prepare/modules_prepare_outdir.tar.gz"
 tar -xzf "$gki/$ddk/kernel_aarch64_modules_prepare/modules_prepare_outdir.tar.gz" -C "$out"
 cp "$gki/$ddk/kernel_aarch64_config/out_dir/.config" "$out/.config"
+cp "$gki/$ddk/kernel_aarch64_config/out_dir/protected_module_names_list" "$out/"
 cp "$gki/$ddk/kernel_aarch64/Module.symvers" "$out/Module.symvers"
 release=$(<"$out/include/config/kernel.release")
 [[ "$release" == 6.12.*-android16-*-ab"$build_id"-4k ]]
@@ -126,8 +128,10 @@ build_vendor() {
 
 build_vendor gpu CONFIG_MTK_GPU_MT6789_SUPPORT=m
 build_vendor connectivity/common
-build_vendor connectivity/wlan/adaptor MODULE_NAME=wmt_chrdev_wifi CONNAC_VER=1_0
-build_vendor connectivity/wlan/core/gen4m SEGMENT=SP MODULE_NAME=wlan_drv_gen4m_6789
+build_vendor connectivity/wlan/adaptor MODULE_NAME=wmt_chrdev_wifi CONNAC_VER=1_0 \
+    KCFLAGS="-I$devices/drivers/misc/mediatek/include/mt-plat"
+build_vendor connectivity/wlan/core/gen4m SEGMENT=SP MODULE_NAME=wlan_drv_gen4m_6789 \
+    KCFLAGS=-DCONFIG_MTK_DVFSRC=1
 build_vendor connectivity/bt/mt66xx/wmt BT_PLATFORM=6789 TARGET_BUILD_VARIANT=user
 
 while IFS= read -r -d '' module; do
