@@ -20,6 +20,18 @@ jobs:
         run: |
           sudo apt-get update -q
           sudo apt-get install -y device-tree-compiler kmod libelf-dev libdw-dev python3-pyelftools
+      - uses: actions/cache/restore@v4
+        id: gki-cache
+        with:
+          path: ${{ runner.temp }}/x676c/gki
+          key: x676c-gki-16901051-v1
+      - name: Fetch pinned GKI inputs
+        run: bash scripts/build-x676c-612.sh "$RUNNER_TEMP/x676c" --fetch-only
+      - uses: actions/cache/save@v4
+        if: steps.gki-cache.outputs.cache-hit != 'true'
+        with:
+          path: ${{ runner.temp }}/x676c/gki
+          key: x676c-gki-16901051-v1
       - name: Build and verify X676C
         id: build
         run: bash scripts/build-x676c-612.sh "$RUNNER_TEMP/x676c"

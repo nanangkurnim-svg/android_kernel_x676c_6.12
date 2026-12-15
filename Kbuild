@@ -749,6 +749,8 @@ mtk_qos-y := \
     drivers/misc/mediatek/qos/mtk_qos_share.o \
     drivers/misc/mediatek/qos/qos-v6893.o \
     drivers/misc/mediatek/qos/mtk_qos_scmi.o
+CFLAGS_drivers/misc/mediatek/qos/mtk_qos_bound.o := -DCONFIG_MTK_TINYSYS_SSPM_SUPPORT=1 \
+    -I$(DM)/drivers/misc/mediatek/sspm/v3
 
 obj-m += mcupm.o
 mcupm-y := \

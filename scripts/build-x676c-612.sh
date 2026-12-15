@@ -19,7 +19,9 @@ base="https://ci.android.com/builds/submitted/$build_id/kernel_aarch64/latest/ra
 download() {
     local url=$1 file=$2 hash=${3:-}
     if [[ ! -s "$file" ]]; then
-        curl --fail --silent --show-error --location --retry 5 "$url" -o "$file.part"
+        echo "Fetching ${file##*/}"
+        curl --fail --silent --show-error --location --retry 2 --retry-max-time 1200 \
+            --connect-timeout 15 --max-time 900 "$url" -o "$file.part"
         mv "$file.part" "$file"
     fi
     if [[ -n "$hash" ]]; then
@@ -38,6 +40,10 @@ download "https://android.googlesource.com/platform/prebuilts/clang/host/linux-x
 download "https://android.googlesource.com/platform/system/libufdt/+/1601937b4c0e9246c28026f981443a7915899ead/utils/src/mkdtboimg.py?format=TEXT" "$gki/mkdtboimg.b64"
 download "https://github.com/KernelSU-Next/KernelSU-Next/releases/download/v3.4.2/aarch64_android16-6.12_kernelsu.ko" "$dist/third-party/kernelsu.ko" 67c5d9e9026c52ff4c9b2e681aa81d1884160282ecef71bfa72f53e7a8c211e7
 download "https://github.com/inforcqb/susfs4ksu-for-lkm/releases/download/v2.4.0-r8/susfs_guard_lkm-android16-6.12.ko" "$dist/third-party/susfs_guard_lkm.ko" fcd60bb71e5dd8fa4e0cf78897f48104c8e2c677c5f3ed0f3a35e32506a8e867
+
+if [[ ${2:-} == --fetch-only ]]; then
+    exit 0
+fi
 
 if [[ ! -e "$ack/.extracted" ]]; then
     tar -xzf "$gki/ack.tar.gz" -C "$ack"
