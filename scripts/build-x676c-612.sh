@@ -28,11 +28,11 @@ download() {
 }
 
 mkdir -p "$gki" "$out" "$ack" "$workspace/clang" "$dist"/{modules,gki-modules,third-party} "$(dirname "$vendor")"
-download "$base/Image.gz" "$gki/Image.gz" 99885297bef439c252be77ba72a2feebd334981a4e0c15bd7df49a4d52d3e4
+download "$base/Image.gz" "$gki/Image.gz" 99885297bef439c252be77ba72a2feebd334981a4e0c15bd7df49a4d52d3e3e4
 download "$base/kernel-headers.tar.gz" "$gki/kernel-headers.tar.gz" f44fc5dfc29af0b1bc0395140ec95edfd073661d5c19a41a67d2ee6084abc995
 download "$base/kernel_aarch64_filegroup_decl.tar.gz" "$gki/ddk.tar.gz" 72aad0d61798560ab277d850ed8bf1e2aa23652b80adfbfd0725b149a6cdb5e3
 download "$base/vmlinux.symvers" "$gki/vmlinux.symvers" 68e4189b08a690fb16949a6eaac845a334a1835c6ca2a7b0628e8403b0885623
-download "$base/system_dlkm_staging_archive.tar.gz" "$gki/system_dlkm.tar.gz"
+download "$base/system_dlkm_staging_archive.tar.gz" "$gki/system_dlkm.tar.gz" 11878c67925177c6f4cb05bd2f72cb4b6ed87753bcd9fef245f354b8d55000b5
 download "https://android.googlesource.com/kernel/common/+archive/$ack_revision.tar.gz" "$gki/ack.tar.gz"
 download "https://android.googlesource.com/platform/prebuilts/clang/host/linux-x86/+archive/$clang_revision/clang-r536225.tar.gz" "$gki/clang.tar.gz"
 download "https://android.googlesource.com/platform/system/libufdt/+/1601937b4c0e9246c28026f981443a7915899ead/utils/src/mkdtboimg.py?format=TEXT" "$gki/mkdtboimg.b64"
