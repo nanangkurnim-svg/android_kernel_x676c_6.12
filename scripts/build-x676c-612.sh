@@ -120,7 +120,14 @@ fi
 kernel_make=(make -C "$ack" O="$out" ARCH=arm64 LLVM=1 -j"$jobs")
 "${kernel_make[@]}" M="$devices" modules
 
-extra_symbols=("$devices/Module.symvers")
+# GKI exports rfkill but leaves cfg80211 to the device. Retain the ACK
+# defaults that require a regulatory database signed by a shipped key.
+wireless="$ack/net/wireless"
+"${kernel_make[@]}" M="$wireless" CONFIG_CFG80211=m CONFIG_CFG80211_USE_KERNEL_REGDB_KEYS=y \
+    KCFLAGS="-DCONFIG_CFG80211_MODULE=1 -DCONFIG_CFG80211_DEFAULT_PS=1 \
+-DCONFIG_CFG80211_REQUIRE_SIGNED_REGDB=1 -DCONFIG_CFG80211_USE_KERNEL_REGDB_KEYS=1" modules
+
+extra_symbols=("$devices/Module.symvers" "$wireless/Module.symvers")
 build_vendor() {
     local dir="$vendor/$1"
     shift
@@ -136,7 +143,7 @@ build_vendor connectivity/common
 build_vendor connectivity/wlan/adaptor MODULE_NAME=wmt_chrdev_wifi CONNAC_VER=1_0 \
     KCFLAGS="-I$devices/drivers/misc/mediatek/include/mt-plat"
 build_vendor connectivity/wlan/core/gen4m SEGMENT=SP MODULE_NAME=wlan_drv_gen4m_6789 \
-    KCFLAGS=-DCONFIG_MTK_DVFSRC=1
+    KCFLAGS="-DCONFIG_MTK_DVFSRC=1 -DCONFIG_CFG80211_MODULE=1"
 build_vendor connectivity/bt/mt66xx/wmt BT_PLATFORM=6789 TARGET_BUILD_VARIANT=user
 
 while IFS= read -r -d '' module; do
@@ -146,9 +153,9 @@ while IFS= read -r -d '' module; do
         exit 1
     fi
     install -m 0644 "$module" "$dist/modules/$name"
-done < <(find "$devices" "$vendor" -type f -name '*.ko' -print0)
+done < <(find "$devices" "$vendor" "$wireless" -type f -name '*.ko' -print0)
 for module in panel-ili7835 rt9471 ft3519 mediatek-drm mtk-lpm ccci_md_all tran_touch \
-              mali_kbase_mt6789 wlan_drv_gen4m_6789 wmt_chrdev_wifi bt_drv_6789 wmt_drv; do
+              mali_kbase_mt6789 cfg80211 wlan_drv_gen4m_6789 wmt_chrdev_wifi bt_drv_6789 wmt_drv; do
     test -s "$dist/modules/$module.ko"
 done
 
